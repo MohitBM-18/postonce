@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Local env & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Local uploaded videos
+.uploads/
+
+# TypeScript & test artifacts
+tsconfig.tsbuildinfo
+coverage/

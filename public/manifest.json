@@ -1,0 +1,10 @@
+{
+  "name": "PostOnce • Salvotore Posting Machine",
+  "short_name": "PostOnce",
+  "description": "Publish one video + caption to YouTube, Instagram, and Facebook.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "portrait"
+}

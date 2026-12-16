@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/config/owner)
+        && request.auth.token.email == get(/databases/$(database)/documents/config/owner).data.email;
+    }
+
+    function isJobOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /config/owner {
+      allow read: if request.auth != null;
+      allow write: if false; // Admin SDK only
+    }
+
+    match /jobs/{jobId} {
+      allow read: if isOwner() && isJobOwner(resource.data.ownerUid);
+      allow create: if isOwner() && isJobOwner(request.resource.data.ownerUid);
+      allow update: if isOwner() && isJobOwner(resource.data.ownerUid);
+      allow delete: if isOwner() && isJobOwner(resource.data.ownerUid);
+
+      match /messages/{messageId} {
+        allow read: if isOwner()
+          && get(/databases/$(database)/documents/jobs/$(jobId)).data.ownerUid == request.auth.uid;
+        allow write: if isOwner()
+          && get(/databases/$(database)/documents/jobs/$(jobId)).data.ownerUid == request.auth.uid;
+      }
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner() && request.auth.uid == uid;
+
+      match /devices/{token} {
+        allow read, write: if isOwner() && request.auth.uid == uid;
+      }
+    }
+
+    match /inbox/{itemId} {
+      allow read, write: if isOwner();
+    }
+
+    // Encrypted platform tokens live here - NEVER readable from browser
+    match /secrets/{docId} {
+      allow read, write: if false;
+    }
+  }
+}

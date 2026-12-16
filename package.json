@@ -1,0 +1,41 @@
+{
+  "name": "salvotore-posting-machine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PostOnce - Personal mobile-first PWA to publish one video + caption to YouTube, Instagram, and Facebook",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "worker:dev": "tsx watch --env-file=.env.local worker/index.ts",
+    "worker:start": "tsx --env-file=.env.local worker/index.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "firebase": "^11.4.0",
+    "firebase-admin": "^13.2.0",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "resend": "^4.1.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.21.0",
+    "eslint-config-next": "^15.2.0",
+    "prettier": "^3.5.3",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}
